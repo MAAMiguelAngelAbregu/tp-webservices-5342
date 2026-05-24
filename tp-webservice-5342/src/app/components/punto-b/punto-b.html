@@ -1,0 +1,57 @@
+<div class="contenedor-principal py-5">
+  <div class="container contenedor-tabla">
+    
+    <h2 class="text-center fw-bold mb-4 text-uppercase text-dark text-gradient">
+      Listado de Fabricantes
+    </h2>
+    <p class="text-center text-muted small mb-5">
+      Haga clic sobre una fila para desplegar los modelos de la marca seleccionada.
+    </p>
+
+    <div class="table-responsive tarjeta-tabla shadow-sm border">
+      <table class="table table-hover align-middle m-0 bg-white">
+        <thead class="table-light text-uppercase text-secondary fs-7">
+          <tr>
+            <th scope="col" class="py-3">Nombre del Fabricante</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let marca of listaMarcas" class="fila-interactiva" (click)="obtenerModelos(marca.id, marca.name)">
+            <td class="text-dark fw-semibold text-uppercase py-3">{{ marca.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="marcaSeleccionada !== ''" class="modal-backdrop-blur">
+  <div class="modal d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content contenedor-modal shadow-lg border-0">
+        
+        <div class="modal-header border-bottom border-light">
+          <h5 class="modal-title fw-bold text-dark">
+            Modelos de <span class="text-primary">{{ marcaSeleccionada }}</span>
+          </h5>
+          <button type="button" class="btn-close" (click)="marcaSeleccionada = ''"></button>
+        </div>
+        
+        <div class="modal-body py-3">
+          <ul class="list-group list-group-flush">
+            <li *ngFor="let modelo of listaModelos" 
+                class="list-group-item bg-transparent text-secondary py-3 item-modelo">
+              <span class="text-primary me-2">•</span> {{ modelo.name }}
+            </li>
+          </ul>
+        </div>
+        
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-primary px-4" (click)="marcaSeleccionada = ''">Cerrar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

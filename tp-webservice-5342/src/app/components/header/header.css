@@ -1,0 +1,94 @@
+/* Barra principal superior, blanca con sombra sutil */
+.custom-navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Sombra suave abajo */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Contenedor que separa el título a la izquierda y los enlaces a la derecha */
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Título en negro y negrita */
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111111 !important;
+  text-decoration: none;
+}
+
+/* Lista de enlaces en una sola fila horizontal (Chau puntos de lista) */
+.navbar-menu {
+  display: flex;
+  flex-direction: row; /* Fuerza a que vayan uno al lado del otro */
+  list-style: none; /* Saca los círculos feos de la lista */
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo de los enlaces (Letras negras/grises) */
+.nav-link {
+  color: #555555 !important;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 8px 16px;
+  margin-left: 10px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+/* Cuando pasás el mouse por arriba */
+.nav-link:hover {
+  color: #000000 !important;
+  background-color: #f5f5f5; /* Un gris muy sutil de fondo */
+}
+
+/* Estilo para el punto en el que estás parado (Activo) */
+.nav-link.active {
+  color: #ffffff !important; /* Texto blanco para resaltar */
+  background-color: #0d6efd; /* Fondo azul clásico de Bootstrap */
+  font-weight: 600;
+}
+/* ==========================================================================
+   DISEÑO RESPONSIVO (Para celulares y pantallas chicas)
+   ========================================================================== */
+@media (max-width: 768px) {
+  
+  /* El contenedor pasa de estar en fila a ponerse en columna vertical */
+  .navbar-container {
+    flex-direction: column;
+    gap: 12px; /* Espacio apilado entre el título y los enlaces */
+    text-align: center;
+  }
+
+  /* El título se centra automáticamente en el medio de la pantalla */
+  .navbar-brand {
+    margin: 0 auto;
+  }
+
+  /* Los enlaces se centran y se les da un poquito más de espacio para tocar con el dedo */
+  .navbar-menu {
+    flex-direction: row; /* Siguen uno al lado del otro si entran, o se acomodan */
+    flex-wrap: wrap;     /* Si son muy largos, bajan ordenadamente sin romperse */
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Hacemos los botones un poquito más grandes para que sea cómodo clickear en el celu */
+  .nav-link {
+    padding: 6px 12px;
+    margin: 4px;
+    font-size: 0.9rem;
+  }
+}

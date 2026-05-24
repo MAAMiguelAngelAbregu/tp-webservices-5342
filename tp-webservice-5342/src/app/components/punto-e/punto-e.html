@@ -1,0 +1,51 @@
+<div class="container-qr d-flex align-items-center justify-content-center my-5">
+  <div class="card-qr shadow-lg border-0 p-4 bg-white text-center">
+    
+    <div class="header-qr mb-4">
+      <h2 class="title-qr m-0">Generador de Códigos QR</h2>
+      <p class="subtitle-qr text-muted m-0 mt-1">Convierte tus enlaces o textos en un código QR al instante</p>
+    </div>
+
+    <div class="form-group mb-3 text-start">
+      <label for="qrInput" class="form-label font-weight-bold text-secondary small">Texto o URL de destino</label>
+      <div class="input-wrapper">
+        <input 
+          id="qrInput"
+          type="text" 
+          [(ngModel)]="texto" 
+          class="form-control-qr" 
+          placeholder="Ej: https://unraf.edu.ar o un mensaje secreto..."
+          [disabled]="loading"
+        >
+      </div>
+      <div *ngIf="errorMensaje" class="error-msg mt-2 d-flex align-items-center">
+        <span class="error-icon me-1">⚠️</span> {{ errorMensaje }}
+      </div>
+    </div>
+    
+    <button 
+      class="btn-qr w-100 mb-3" 
+      [disabled]="loading" 
+      (click)="obtenerCodigoqr()"
+    >
+      <span *ngIf="!loading">Generar Código QR</span>
+      <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      <span *ngIf="loading">Procesando...</span>
+    </button>
+    
+    <div class="qr-result-container mt-3 p-3 bg-light rounded d-flex flex-column align-items-center justify-content-center" *ngIf="codigoQr || loading">
+      
+      <div *ngIf="loading" class="qr-placeholder d-flex flex-column align-items-center justify-content-center">
+        <div class="loading-pulse"></div>
+        <p class="text-muted small mt-2 m-0">Obteniendo respuesta de RapidAPI...</p>
+      </div>
+
+      <div *ngIf="codigoQr && !loading" class="qr-wrapper animate-fade-in">
+        <img [src]="codigoQr" alt="Código QR Generado Exitosamente" class="img-fluid qr-img shadow-sm">
+        <p class="text-success small mt-2 m-0 font-weight-bold">✓ ¡Listo para escanear!</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,59 @@
+/* --- Contenedores generales --- */
+.contenedor-principal {
+  min-height: 100vh;
+  background-color: #ffffff; /* Fondo gris claro/blanco moderno, no negro */
+}
+
+.contenedor-tabla {
+  max-width: 700px;
+}
+
+/* --- Estilos de la Tabla Blanca --- */
+.tarjeta-tabla {
+  border-radius: 12px;
+  background-color: #d89292;
+  overflow: hidden;
+}
+
+.columnas-id {
+  width: 30%;
+}
+
+.fs-7 {
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.fila-interactiva {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.fila-interactiva:hover {
+  background-color: #da9696 !important; /* Efecto hover sutil */
+}
+
+/* --- Estilos del Modal Moderno --- */
+.modal-backdrop-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1050;
+  background-color: rgba(15, 23, 42, 0.3); /* Fondo translúcido claro */
+  backdrop-filter: blur(6px); /* Desenfoque elegante */
+}
+
+.contenedor-modal {
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.item-modelo {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.item-modelo:last-child {
+  border-bottom: none;
+}

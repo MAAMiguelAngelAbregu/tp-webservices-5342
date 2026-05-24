@@ -1,0 +1,35 @@
+<div class="container mb-5">
+  <div class="card">
+    <h2>🎙️ Convierte texto en audio</h2>
+
+    <div class="input-group">
+      <label>Idioma</label>
+      <select [(ngModel)]="idioma" class="select-idioma">
+        <option value="es">🇦🇷 Español</option>
+        <option value="en">🇺🇸 Inglés</option>
+        <option value="fr">🇫🇷 Francés</option>
+        <option value="pt">🇧🇷 Portugués</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="de">🇩🇪 Alemán</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Texto</label>
+      <input
+        type="text"
+        [(ngModel)]="text"
+        [placeholder]="'Escriba un texto en ' + idioma"
+        class="text-input">
+    </div>
+
+    <button (click)="obtenerAudio()" [disabled]="loading" class="btn-escuchar">
+      Escuchar 🔊
+    </button>
+
+    <div class="audio-container">
+      <p *ngIf="error" class="error">{{ error }}</p>
+      <audio [hidden]="!audioUrl" [src]="audioUrl" controls autoplay class="audio-player"></audio>
+    </div>
+  </div>
+</div>

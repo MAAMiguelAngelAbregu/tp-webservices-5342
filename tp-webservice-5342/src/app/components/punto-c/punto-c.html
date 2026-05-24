@@ -1,0 +1,45 @@
+<div class="container mt-5 contenedor-principal">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4 text-primary">Conversor de Divisas</h2>
+      
+      <!-- Input de Cantidad -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">Cantidad a convertir</label>
+        <input type="number" name="cantidad" class="form-control" [(ngModel)]="cantidad" placeholder="Ej: 100">
+      </div>
+
+      <!-- Selectores organizados en dos columnas -->
+      <div class="row mb-4">
+        <div class="col-6">
+          <label class="form-label fw-bold">De</label>
+          <select name="monedaOrigen" class="form-select" [(ngModel)]="monedaOrigen">
+            @for (moneda of listaDivisas; track moneda.codigo) {
+              <option [value]="moneda.codigo">{{ moneda.codigo }} - {{ moneda.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-6">
+          <label class="form-label fw-bold">A</label>
+          <select name="monedaDestino" class="form-select" [(ngModel)]="monedaDestino">
+            @for (moneda of listaDivisas; track moneda.codigo) {
+              <option [value]="moneda.codigo">{{ moneda.codigo }} - {{ moneda.nombre }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Botón de acción (Ahora es tipo submit para procesar al primer clic) -->
+      <div class="d-grid mb-4">
+        <button class="btn btn-primary btn-lg" type="submit" (click)="convertir()" >Convertir</button>
+      </div>
+
+    <!-- Cuadro de Resultado -->
+    <div class="mb-2">
+      <label class="form-label fw-bold text-muted">Resultado de la conversión</label>
+      <div class="alert alert-secondary text-center fs-4 fw-bold m-0 py-2">
+        {{ resultadoVisual }}
+      </div>
+    </div>
+  </div>
+</div>
